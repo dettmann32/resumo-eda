@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="Resumo didático de Estrutura de Dados e Algoritmos para prova — 1º e 2º bimestre.">
+  <title>Resumo EDA — Guia de Prova</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo__inner">
+      <div class="topo__titulo">
+        <div class="topo__badge">EDA</div>
+        <div>
+          <h1>Resumo EDA</h1>
+          <p>Estrutura de Dados e Algoritmos · guia de prova</p>
+        </div>
+      </div>
+      <div class="topo__acoes">
+        <button id="btnTema" class="btn-icone" type="button" title="Alternar tema" aria-label="Alternar tema claro/escuro">🌙</button>
+        <button id="btnModoProva" class="btn-icone" type="button" title="Modo prova" aria-label="Alternar modo prova">📝</button>
+      </div>
+    </div>
+
+    <div class="progresso-wrap">
+      <div class="progresso-info">
+        <span id="progressoTexto">0 de 0 tópicos estudados</span>
+        <span id="progressoPct">0%</span>
+      </div>
+      <div class="progresso-barra"><div id="progressoPreenchimento" class="progresso-preenchimento"></div></div>
+    </div>
+  </header>
+
+  <nav class="abas" aria-label="Bimestres">
+    <button class="aba aba--ativa" type="button" data-bimestre="b1">1º Bimestre</button>
+    <button class="aba" type="button" data-bimestre="b2">2º Bimestre</button>
+  </nav>
+
+  <div class="ferramentas">
+    <div class="busca-wrap">
+      <span class="busca-icone" aria-hidden="true">🔍</span>
+      <input id="busca" type="search" placeholder="Buscar tópico (ex.: AVL, fila, Big O)" autocomplete="off" aria-label="Buscar tópico">
+      <button id="limparBusca" class="busca-limpar" type="button" aria-label="Limpar busca" hidden>✕</button>
+    </div>
+    <div class="ferramentas__linha">
+      <span id="contadorTopicos" class="contador">20 tópicos</span>
+      <div class="ferramentas__botoes">
+        <button id="expandirTodos" class="btn-texto" type="button">Expandir tudo</button>
+        <button id="recolherTodos" class="btn-texto" type="button">Recolher tudo</button>
+      </div>
+    </div>
+    <div id="indice" class="indice" aria-label="Índice de tópicos"></div>
+  </div>
+
+  <main id="conteudo" class="conteudo"></main>
+
+  <div id="modoProvaAviso" class="aviso-modo" hidden>
+    📝 <strong>Modo prova ativo:</strong> mostrando só definições, fórmulas, tabelas e dicas.
+  </div>
+
+  <button id="btnTopo" class="btn-topo" type="button" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
+
+  <footer class="rodape">
+    <p>Feito para revisão de prova · Estrutura de Dados e Algoritmos</p>
+    <div class="rodape__links">
+      <a href="Caderno.pdf" target="_blank" rel="noopener">📄 Caderno original (PDF)</a>
+      <a id="linkRepo" href="#" target="_blank" rel="noopener">⚙️ Código no GitHub</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
