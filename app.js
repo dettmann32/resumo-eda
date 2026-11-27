@@ -17,6 +17,7 @@ const tabela = (head, rows, note = '') => ({ t: 'tabela', head, rows, note });
 const code = (ling, x) => ({ t: 'code', ling, x });
 const diag = (x, note = '') => ({ t: 'diag', x, note });
 const formula = (x, note = '') => ({ t: 'formula', x, note });
+const visual = (id, titulo, legenda = '', opts = {}) => ({ t: 'visual', id, titulo, legenda, opts });
 
 /* ---------- Conteúdo ---------- */
 const DADOS = [
@@ -609,6 +610,25 @@ void remover(Tabela tabela, int n) {
     nome: '2º Bimestre',
     topicos: [
       {
+        id: 'roteiro-b2',
+        titulo: 'Roteiro do 2º bimestre',
+        resumo: 'Comece pelas árvores, passe pelo balanceamento e termine em ordenação e busca.',
+        tags: ['Roteiro', 'Prova'],
+        blocos: [
+          def('Tudo neste bimestre parte das <strong>árvores</strong>. Domine primeiro o vocabulário (raiz, folha, altura e nível); depois as operações; por fim, compare os algoritmos de ordenação e busca.'),
+          passos([
+            '<strong>Árvores binárias:</strong> conceitos, tipos e fórmulas de altura.',
+            '<strong>Caminhamentos:</strong> pré/em/pós-ordem (DFS) e por níveis (BFS).',
+            '<strong>ABB:</strong> propriedade esquerda menor / direita maior; busca, inserção e remoção.',
+            '<strong>AVL:</strong> fator de balanceamento e as quatro rotações.',
+            '<strong>Ordenação:</strong> trocas, complexidade, estabilidade e memória.',
+            '<strong>Busca:</strong> sequencial (qualquer vetor) × binária (somente vetor ordenado).',
+          ]),
+          tip('Os <strong>laboratórios visuais</strong> aparecem dentro dos tópicos: use ▶ para reproduzir e ‹ / › para avançar passo a passo. Funcionam no celular e também aceitam as setas do teclado.'),
+        ],
+      },
+
+      {
         id: 'arvore-binaria',
         titulo: 'Árvores binárias — conceitos',
         resumo: 'Estrutura hierárquica de nós; cada nó tem no máximo dois filhos.',
@@ -635,13 +655,13 @@ void remover(Tabela tabela, int n) {
           ),
           h('Caminho e longitude'),
           def('<strong>Caminho</strong> é uma sequência de nós em que cada nó é pai do próximo. Se existe caminho entre dois nós, ele é <strong>único</strong>. A <strong>longitude</strong> é a quantidade de <strong>ligações</strong> entre os nós percorridos.'),
-          diag(`Caminho de A até C:
+          diag(`Caminho de A até D (na árvore do exemplo):
 
    A
   /
- B       → 3 nós (A, B, C), 2 ligações, longitude = 2
+ B       → 3 nós (A, B, D), 2 ligações, longitude = 2
 /
-C
+D
 
 Um caminho de um nó para ele mesmo tem longitude 0.`),
           h('Altura, nível e peso'),
@@ -746,6 +766,7 @@ Um caminho de um nó para ele mesmo tem longitude 0.`),
             ]
           ),
           tip('Decore os dois extremos: <strong>altura máxima = N−1</strong> (degenerada, <code>O(n)</code>) e <strong>altura mínima ≈ log₂N</strong> (balanceada, <code>O(log n)</code>). Toda a complexidade de ABB e AVL depende disso.'),
+          visual('medidas', 'Nível × altura na prática', 'Toque em “Próximo” para contar as ligações nó a nó.'),
         ],
       },
 
@@ -822,6 +843,7 @@ void posOrdem(No *r) {
     }
 }`),
           tip('DFS usa <strong>pilha/recursão</strong>; BFS usa <strong>fila</strong>. E uma relação que sempre cai: o <strong>em ordem de uma ABB</strong> sempre produz os valores em <strong>ordem crescente</strong>.'),
+          visual('caminhamento', 'Caminhamento passo a passo', 'Escolha o tipo de visita e acompanhe a sequência sendo construída.'),
         ],
       },
 
@@ -878,6 +900,7 @@ void posOrdem(No *r) {
           ),
           erro('Uma ABB comum <strong>não garante</strong> balanceamento. Inserindo valores já ordenados (1, 2, 3, 4...), a árvore vira degenerada e as operações caem para <code>O(n)</code>.'),
           tip('A remoção com 2 filhos é o ponto mais cobrado: <strong>antecessor</strong> = maior da esquerda; <strong>sucessor</strong> = menor da direita. Depois de substituir, remova o nó usado na substituição (ele terá no máximo 1 filho).'),
+          visual('abb', 'ABB em ação', 'Veja o caminho da busca e onde uma nova folha é inserida.'),
         ],
       },
 
@@ -974,6 +997,7 @@ void posOrdem(No *r) {
           ana('Memorização: <strong>simples</strong> quando o caminho de crescimento vai na <strong>mesma direção</strong> (LL, RR). <strong>Dupla</strong> quando ele <strong>muda de direção</strong> (LR, RL). A palavra “dupla” indica que são duas rotações.'),
           erro('Atenção à direção da rotação: ela é <strong>oposta ao lado do excesso</strong> no caso simples. Excesso à esquerda (LL) → rotação à direita; excesso à direita (RR) → rotação à esquerda.'),
           tip('Esta é uma das partes mais importantes para a prova. Treine desenhar o “antes” e o “depois” dos quatro casos e sempre confira se a propriedade da ABB (esquerda menor, direita maior) foi mantida.'),
+          visual('avl', 'Laboratório de balanceamento AVL', 'Alterne entre LL, LR, RR e RL: os selos mostram o fator de balanceamento de cada nó.'),
         ],
       },
 
@@ -1022,6 +1046,7 @@ void posOrdem(No *r) {
             '<strong>Merge Sort:</strong> grandes conjuntos com desempenho <strong>garantido</strong> e estabilidade.',
           ]),
           tip('Decore o par <strong>Quick vs Merge</strong>: os dois são <code>O(n log n)</code> em média, mas só o <strong>Merge</strong> mantém <code>O(n log n)</code> no pior caso e é <strong>estável</strong> — porém gasta <code>O(n)</code> de memória. O <strong>Quick</strong> é in-place, mas pode cair para <code>O(n²)</code> com pivô ruim.'),
+          visual('ordenacao', 'Laboratório dos 5 algoritmos', 'Mesmo vetor para todos os algoritmos: troque a aba e compare comparações, movimentos e o resultado.'),
         ],
       },
 
@@ -1069,6 +1094,7 @@ resultado final:  [1, 2, 3, 5, 8]`),
           ),
           check(['In-place: sim', 'Estável: sim', 'Memória auxiliar: <code>O(1)</code>']),
           tip('O truque do <code>trocou</code> transforma o melhor caso em <code>O(n)</code>: se uma passagem inteira não trocou nada, o vetor já está ordenado e o algoritmo encerra.'),
+          visual('ordenacao', 'Bubble Sort em movimento', 'Observe a maior barra “subindo” até o fim a cada passagem.', { variante: 'bubble' }),
         ],
       },
 
@@ -1112,6 +1138,7 @@ resultado final:  [1, 2, 3, 5, 8]`),
           ),
           check(['In-place: sim', 'Estável: sim', 'Ideal para vetores pequenos ou quase ordenados']),
           tip('O <code>while</code> para quando encontra um elemento <strong>menor ou igual</strong> à chave — por isso o algoritmo é <strong>estável</strong> (não desloca elementos iguais).'),
+          visual('ordenacao', 'Insertion Sort em movimento', 'A parte verde já está ordenada; a barra azul é a chave sendo inserida.', { variante: 'insertion' }),
         ],
       },
 
@@ -1156,6 +1183,7 @@ resultado final:  [1, 2, 3, 5, 8]`),
           ),
           check(['In-place: sim', 'Estável: <strong>não</strong> (implementação tradicional)', 'No máximo <code>n − 1</code> trocas']),
           tip('É o único dos cinco que é <strong>sempre O(n²)</strong>, mesmo com o vetor já ordenado. Sua vantagem é justamente fazer <strong>pouquíssimas trocas</strong>.'),
+          visual('ordenacao', 'Selection Sort em movimento', 'A cada passagem, o menor valor da parte não ordenada é levado à posição atual.', { variante: 'selection' }),
         ],
       },
 
@@ -1215,6 +1243,7 @@ void quick_sort(int vetor[], int inicio, int fim) {
           check(['In-place na partição', 'Estável: <strong>não</strong>', 'Memória: <code>O(log n)</code> médio / <code>O(n)</code> pior (recursão)']),
           erro('A escolha inadequada do pivô (ex.: sempre o maior ou o menor em vetor já ordenado) degrada o desempenho para <code>O(n²)</code>.'),
           tip('A ideia-chave: o pivô escolhido na implementação da aula é <code>vetor[fim]</code>. A partição usa <code>i</code> como “fronteira dos menores” e troca <code>vetor[i+1]</code> com <code>vetor[fim]</code> no final.'),
+          visual('ordenacao', 'Quick Sort em movimento', 'O pivô fica marcado; acompanhe a fronteira dos menores e as recursões nas duas metades.', { variante: 'quick' }),
         ],
       },
 
@@ -1281,6 +1310,7 @@ void merge_sort(int vetor[], int inicio, int fim) {
           check([' Estável: sim', 'Não in-place: usa <code>O(n)</code> de memória', 'Desempenho previsível']),
           warn('A implementação da aula usa <strong>VLA</strong> (vetores de tamanho variável, suportados no C99). Para vetores muito grandes, prefira alocação dinâmica com <code>malloc</code>.'),
           tip('O <code>&lt;=</code> na comparação <code>esquerda[i] &lt;= direita[j]</code> garante a <strong>estabilidade</strong>: em caso de empate, o elemento da esquerda (que vinha antes) é colocado primeiro.'),
+          visual('ordenacao', 'Merge Sort em movimento', 'Veja a divisão em metades e a intercalação: sempre entra primeiro o menor valor.', { variante: 'merge' }),
         ],
       },
 
@@ -1340,6 +1370,7 @@ comparação 4: 40 = 40  → encontrado no índice 3`),
         return PesquisaBinaria(Elem, V, inicio, meio - 1);
     return PesquisaBinaria(Elem, V, meio + 1, fim);
 }`),
+          visual('busca', 'Busca em movimento', 'Compare o caminho sequencial com o salto pela metade da busca binária — inclusive quando o valor não existe.'),
           h('Comparação direta'),
           tabela(
             ['Característica', 'Sequencial', 'Binária'],
@@ -1378,7 +1409,7 @@ function inline(texto) {
 }
 
 function blocoHTML(b) {
-  const leitura = ['p', 'ana', 'code', 'diag'].includes(b.t) ? ' bloco--leitura' : '';
+  const leitura = ['p', 'ana', 'code', 'diag', 'visual'].includes(b.t) ? ' bloco--leitura' : '';
   switch (b.t) {
     case 'p':
       return `<div class="bloco${leitura}"><p>${inline(b.x)}</p></div>`;
@@ -1408,6 +1439,30 @@ function blocoHTML(b) {
       return `<div class="bloco${leitura}"><div class="code-wrap"><span class="code-rotulo">${escapar(b.ling)}</span><pre class="codigo"><code>${escapar(b.x)}</code></pre></div></div>`;
     case 'diag':
       return `<div class="bloco${leitura}"><pre class="diagrama">${escapar(b.x)}</pre>${b.note ? `<p class="legenda">${inline(b.note)}</p>` : ''}</div>`;
+    case 'visual': {
+      const opcoes = escapar(JSON.stringify(b.opts || {}));
+      return `<div class="bloco${leitura} visual" data-visual="${escapar(b.id)}" data-opts="${opcoes}">
+        <div class="visual__titulo">🎬 ${inline(b.titulo)}</div>
+        ${b.legenda ? `<p class="visual__legenda">${inline(b.legenda)}</p>` : ''}
+        <div class="visual__variantes" aria-label="Escolher exemplo"></div>
+        <div class="visual__palco"></div>
+        <div class="visual__estado" aria-live="polite"></div>
+        <div class="visual__controles">
+          <button class="visual__btn" type="button" data-acao="anterior" aria-label="Passo anterior" title="Passo anterior">‹</button>
+          <button class="visual__btn visual__btn--play" type="button" data-acao="play" aria-label="Reproduzir passos" title="Reproduzir / pausar">▶</button>
+          <button class="visual__btn" type="button" data-acao="proxima" aria-label="Próximo passo" title="Próximo passo">›</button>
+          <button class="visual__btn" type="button" data-acao="reiniciar" aria-label="Reiniciar" title="Reiniciar">↺</button>
+          <span class="visual__contador" aria-label="Passo atual"></span>
+        </div>
+        <div class="visual__legendas">
+          <span><i class="ponto ponto--ativo"></i> atual</span>
+          <span><i class="ponto ponto--visitado"></i> visitado / ordenado</span>
+          <span><i class="ponto ponto--comp"></i> comparando</span>
+          <span><i class="ponto ponto--troc"></i> movimento</span>
+          <span><i class="ponto ponto--pivo"></i> pivô / chave</span>
+        </div>
+      </div>`;
+    }
     default:
       return '';
   }
@@ -1432,6 +1487,7 @@ function renderizar() {
   const bimestre = DADOS.find((b) => b.id === bimestreAtual);
   const conteudo = document.getElementById('conteudo');
 
+  if (typeof VISUAIS !== 'undefined') VISUAIS.pararTodos();
   conteudo.innerHTML = bimestre.topicos.map((t, i) => `
     <details class="topico${concluidos.has(t.id) ? ' topico--concluido' : ''}" id="topico-${t.id}" data-ids="${t.id}">
       <summary class="topico__cabecalho">
@@ -1457,6 +1513,14 @@ function renderizar() {
       alternarConcluido(btn.dataset.check);
     });
   });
+
+  if (typeof VISUAIS !== 'undefined') {
+    conteudo.querySelectorAll('[data-visual]').forEach((el) => {
+      let opts = {};
+      try { opts = JSON.parse(el.dataset.opts || '{}'); } catch (_) { /* usa padrão */ }
+      VISUAIS.iniciar(el, el.dataset.visual, opts);
+    });
+  }
 
   renderizarIndice(bimestre.topicos);
   atualizarProgresso();
@@ -1561,10 +1625,12 @@ document.getElementById('recolherTodos').addEventListener('click', () => {
 });
 
 const btnTema = document.getElementById('btnTema');
-if (localStorage.getItem('resumo-eda-tema') === 'escuro') {
-  document.body.classList.add('tema-escuro');
-  btnTema.textContent = '☀️';
-}
+try {
+  if (localStorage.getItem('resumo-eda-tema') === 'escuro') {
+    document.body.classList.add('tema-escuro');
+    btnTema.textContent = '☀️';
+  }
+} catch (_) { /* ignora armazenamento indisponível */ }
 btnTema.addEventListener('click', () => {
   const escuro = document.body.classList.toggle('tema-escuro');
   btnTema.textContent = escuro ? '☀️' : '🌙';
